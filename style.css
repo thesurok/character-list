@@ -1,0 +1,1548 @@
+@font-face {
+    font-family: 'Nodesto Cyrillic';
+    src: url('assets/fonts/Nodesto Cyrillic Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Mookmania';
+    src: url('assets/fonts/Mookmania/Mookmania.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Official D&D styling variables */
+:root {
+    --dnd-red: #8B0000;
+    --dnd-gold: #DAA520;
+    --dnd-border: #654321;
+    --dnd-bg: #FFFFFF;
+    --dnd-paper: #FFFFFF;
+    --dnd-text: #2F1B0C;
+}
+
+body {
+    font-family: 'Mookmania', 'Times New Roman', serif;
+    padding: 15px;
+    font-size: 11px;
+    color: var(--dnd-text);
+    line-height: 1.2;
+}
+
+/* Global input styling - shift text to the right without cropping */
+input[type="text"],
+input[type="number"] {
+    text-align: left;
+    padding-left: 12px;
+    padding-right: 6px;
+    box-sizing: border-box;
+    overflow: visible;
+    background: none;
+    border: none;
+}
+
+/* =========================================================
+   OVERLAY LAYOUT MODE
+   All elements become absolutely positioned over a base image.
+   Minimal styling – borders, backgrounds, shadows removed.
+   Switch by adding class `overlay-layout` to <body>.
+   ========================================================= */
+
+body.overlay-layout {
+    padding: 0;
+}
+
+body.overlay-layout .container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    font-size: 12px;
+}
+
+/* Background image wrapper */
+body.overlay-layout .container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('assets/img/bg/default.jfif') center/cover no-repeat;
+    z-index: 0;
+    opacity: 1;
+}
+
+/* Remove all panel chrome */
+body.overlay-layout .ability-score,
+body.overlay-layout .proficiency-bonus,
+body.overlay-layout .saving-throws,
+body.overlay-layout .skills-section,
+body.overlay-layout .attacks-section,
+body.overlay-layout .hit-points,
+body.overlay-layout .large-text-section,
+body.overlay-layout .text-section,
+body.overlay-layout .money-section,
+body.overlay-layout .armor-section,
+body.overlay-layout .death-saves-section,
+body.overlay-layout .combat-stats-section,
+body.overlay-layout .hp-section,
+body.overlay-layout .info-group {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Labels + inputs inline minimal */
+body.overlay-layout label {
+    font-size: 0.7em;
+    line-height: 1.1;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0.5px;
+}
+
+body.overlay-layout input,
+body.overlay-layout textarea {
+    background: transparent !important;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-radius: 2px;
+    padding: 2px 4px;
+    font-size: 0.75em;
+    resize: none;
+}
+
+body.overlay-layout textarea {
+    line-height: 1.1;
+}
+
+/* Disable grids/flex; use absolute positioning containers */
+body.overlay-layout .main-content,
+body.overlay-layout .left-section,
+body.overlay-layout .center-section,
+body.overlay-layout .right-section,
+body.overlay-layout .character-info,
+body.overlay-layout .skills-grid,
+body.overlay-layout .money-grid,
+body.overlay-layout .combat-stats-grid,
+body.overlay-layout .death-saves-grid,
+body.overlay-layout .hit-points-grid,
+body.overlay-layout .armor-section,
+body.overlay-layout .attacks-section .attack-row,
+body.overlay-layout .attacks-section .attack-header {
+    display: block !important;
+    position: static;
+}
+
+/* Each logical group becomes absolutely positioned */
+body.overlay-layout .header,
+body.overlay-layout .character-info,
+body.overlay-layout .ability-scores,
+body.overlay-layout .proficiency-bonus,
+body.overlay-layout .saving-throws,
+body.overlay-layout .skills-section,
+body.overlay-layout .hit-points,
+body.overlay-layout .attacks-section,
+body.overlay-layout .large-text-section,
+body.overlay-layout .text-section,
+body.overlay-layout .money-section,
+body.overlay-layout .death-saves-section,
+body.overlay-layout .combat-stats-section,
+body.overlay-layout .armor-section,
+body.overlay-layout .inventory-section {
+    position: absolute;
+    z-index: 1;
+}
+
+/* Provide initial placeholder coordinates (user to tweak) */
+body.overlay-layout .character-info {
+    top: 2%;
+    left: 5%;
+    width: 50%;
+}
+
+body.overlay-layout .ability-scores {
+    top: 12%;
+    left: 5%;
+    display: flex;
+    gap: 4px;
+}
+
+body.overlay-layout .proficiency-bonus {
+    top: 12%;
+    left: 22%;
+}
+
+body.overlay-layout .saving-throws {
+    top: 22%;
+    left: 5%;
+}
+
+body.overlay-layout .skills-section {
+    top: 22%;
+    left: 18%;
+    max-height: 50vh;
+    overflow: auto;
+}
+
+body.overlay-layout .hit-points {
+    top: 12%;
+    left: 35%;
+}
+
+body.overlay-layout .armor-section {
+    top: 12%;
+    left: 45%;
+}
+
+body.overlay-layout .attacks-section {
+    top: 40%;
+    left: 5%;
+    width: 40%;
+}
+
+body.overlay-layout .large-text-section {
+    top: 40%;
+    left: 48%;
+    width: 20%;
+}
+
+body.overlay-layout .text-section:nth-of-type(1) {
+    top: 10%;
+    right: 5%;
+    width: 18%;
+}
+
+body.overlay-layout .text-section:nth-of-type(2) {
+    top: 20%;
+    right: 5%;
+    width: 18%;
+}
+
+body.overlay-layout .text-section:nth-of-type(3) {
+    top: 30%;
+    right: 5%;
+    width: 18%;
+}
+
+body.overlay-layout .text-section:nth-of-type(4) {
+    top: 40%;
+    right: 5%;
+    width: 18%;
+}
+
+body.overlay-layout .money-section {
+    top: 52%;
+    right: 5%;
+    width: 18%;
+}
+
+body.overlay-layout .combat-stats-section {
+    top: 60%;
+    left: 48%;
+    width: 20%;
+}
+
+body.overlay-layout .death-saves-section {
+    top: 52%;
+    left: 48%;
+    width: 20%;
+}
+
+body.overlay-layout .inventory-section {
+    top: 70%;
+    left: 5%;
+    width: 60%;
+}
+
+/* Scrollbars subtle */
+body.overlay-layout .skills-section::-webkit-scrollbar {
+    width: 6px;
+}
+
+body.overlay-layout .skills-section::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+body.overlay-layout .skills-section::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+/* Override buttons minimal */
+body.overlay-layout .override-btn {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.4);
+    font-size: 10px;
+}
+
+body.overlay-layout .override-btn.active {
+    background: rgba(139, 0, 0, 0.7);
+}
+
+/* Utility classes for alternative layouts (future) */
+body.overlay-layout.layout-alt-1 .ability-scores {
+    top: 15%;
+    left: 60%;
+    flex-direction: column;
+}
+
+body.overlay-layout.layout-alt-1 .skills-section {
+    top: 15%;
+    left: 10%;
+}
+
+/* Print: fall back to normal flow */
+@media print {
+    body.overlay-layout .container::before {
+        display: none;
+    }
+
+    body.overlay-layout .container {
+        position: static;
+    }
+
+    body.overlay-layout .container * {
+        position: static !important;
+    }
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--dnd-paper);
+    /* background-image: url('assets/img/dragon-bg.jfif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay; */
+    padding: 20px;
+    border: 3px solid var(--dnd-border);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+/* Add decorative corner elements */
+.container::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--dnd-gold);
+}
+
+.container::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Print styles for A4 page */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        font-size: 8px;
+        line-height: 1.1;
+    }
+
+    .container {
+        max-width: none;
+        width: 100%;
+        padding: 4px;
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        border: 1px solid var(--dnd-border);
+    }
+
+    .json-controls,
+    .json-import-section {
+        display: none !important;
+    }
+
+    .header {
+        margin-bottom: 2px;
+    }
+
+    .header h1 {
+        font-size: 10px;
+        margin-bottom: 1px;
+    }
+
+    .character-info {
+        gap: 2px;
+        margin-bottom: 2px;
+    }
+
+    .info-group {
+        padding: 2px;
+    }
+
+    .info-group label {
+        font-size: 5px;
+        margin-bottom: 0px;
+    }
+
+    .info-group input {
+        font-size: 6px;
+        padding: 1px;
+    }
+
+    .main-content {
+        gap: 4px;
+        grid-template-columns: 140px 1fr 180px;
+    }
+
+    .ability-score {
+        background-image: url('assets/img/ability-frame.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        padding: 3px;
+        min-height: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .ability-score input {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        position: relative;
+        left: 3px;
+    }
+
+    .ability-score label {
+        font-size: 5px;
+        top: -6px;
+    }
+
+    .modifier {
+        font-size: 6px;
+        top: -0.4em;
+    }
+
+    .skills-section,
+    .saving-throws,
+    .attacks-section,
+    .hit-points,
+    .text-section,
+    .money-section,
+    .large-text-section {
+        padding: 3px;
+        margin-bottom: 2px;
+    }
+
+    .skills-section h3,
+    .saving-throws h3,
+    .attacks-section h3 {
+        font-size: 6px;
+        margin-bottom: 1px;
+        padding-bottom: 0px;
+    }
+
+    .skill-item,
+    .saving-throw-item {
+        height: 9px;
+        font-size: 5px;
+        padding: 0;
+        margin-bottom: 0px;
+        gap: 0px;
+    }
+
+    .skill-item input[type="number"],
+    .saving-throw-item input[type="number"] {
+        width: 16px;
+        height: 9px;
+        font-size: 5px;
+    }
+
+    .skill-item label {
+        font-size: 5px;
+    }
+
+    .text-section textarea,
+    .large-text-section textarea {
+        height: 35px;
+        font-size: 7px;
+        padding: 3px;
+    }
+
+    .text-section h3,
+    .large-text-section h3 {
+        font-size: 8px;
+        margin-bottom: 3px;
+        padding-bottom: 2px;
+    }
+
+    .right-section {
+        max-width: 180px;
+        overflow: hidden;
+    }
+
+    .right-section .text-section,
+    .right-section .money-section,
+    .right-section .large-text-section {
+        padding: 3px;
+        margin-bottom: 3px;
+        overflow: hidden;
+    }
+
+    .money-section {
+        padding: 2px;
+    }
+
+    .money-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .money-item {
+        font-size: 5px;
+    }
+
+    .money-item input {
+        font-size: 5px;
+        padding: 1px;
+        width: 100%;
+    }
+
+    .money-item label {
+        font-size: 5px !important;
+        margin-bottom: 1px;
+    }
+
+    .proficiency-bonus {
+        background-image: url('assets/img/mastery-bonus.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-bottom: 4px;
+        padding: 3px;
+        min-height: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .proficiency-bonus input {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        position: relative;
+        left: 3px;
+    }
+
+    .proficiency-bonus label {
+        font-size: 5px;
+        top: -12px;
+    }
+
+    .armor-section {
+        gap: 4px;
+        margin-bottom: 6px;
+    }
+
+    .armor-item {
+        padding: 3px;
+    }
+
+    .armor-item label {
+        font-size: 6px;
+        margin-bottom: 2px;
+    }
+
+    .armor-item input {
+        font-size: 8px;
+        padding: 2px;
+    }
+
+    .hit-points {
+        padding: 3px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hit-points-grid {
+        gap: 2px;
+        grid-template-columns: repeat(3, 1fr);
+        display: grid;
+        margin-bottom: 0px;
+    }
+
+    .hit-points>.hp-section {
+        margin-top: 0px !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hp-section label {
+        font-size: 5px;
+        margin-bottom: 1px;
+    }
+
+    .hp-section input {
+        font-size: 7px;
+        padding: 2px;
+    }
+
+    .attack-header {
+        font-size: 6px;
+        margin-bottom: 2px;
+    }
+
+    .attack-row {
+        margin-bottom: 1px;
+    }
+
+    .attack-row input {
+        font-size: 7px;
+        padding: 1px;
+    }
+
+    .death-saves-section {
+        padding: 4px;
+        margin-bottom: 6px;
+    }
+
+    .death-saves-section h3 {
+        font-size: 7px;
+        margin-bottom: 3px;
+        padding-bottom: 1px;
+    }
+
+    .death-saves-group label {
+        font-size: 6px;
+        margin-bottom: 2px;
+    }
+
+    .combat-stats-section {
+        padding: 4px;
+    }
+
+    .combat-stats-section h3 {
+        font-size: 7px;
+        margin-bottom: 3px;
+        padding-bottom: 1px;
+    }
+
+    .combat-stat-item label {
+        font-size: 6px;
+        margin-bottom: 2px;
+    }
+
+    .combat-stat-item input {
+        font-size: 7px;
+        padding: 2px;
+    }
+
+    /* Remove all input backgrounds and frames in print */
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    /* Hide checkboxes in print by default */
+    .skill-item input[type="checkbox"],
+    .saving-throw-item input[type="checkbox"] {
+        opacity: 0 !important;
+    }
+
+    /* Show only checked checkboxes in print */
+    .skill-item input[type="checkbox"]:checked,
+    .saving-throw-item input[type="checkbox"]:checked {
+        opacity: 1 !important;
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, var(--dnd-gold), var(--dnd-red));
+    z-index: -1;
+    border-radius: 8px;
+}
+
+.header h1 {
+    font-size: 20px;
+    color: var(--dnd-red);
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+    font-family: 'Nodesto Cyrillic', 'Times New Roman', serif;
+}
+
+.character-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.info-group {
+    border: 2px solid var(--dnd-border);
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 5px;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.info-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 3px;
+    font-size: 8px;
+    text-transform: uppercase;
+    color: var(--dnd-text);
+    letter-spacing: 0.5px;
+}
+
+.info-group input {
+    width: 100%;
+    padding: 1px;
+    background: none;
+    border: none;
+    font-size: 6px;
+    font-family: 'Mookmania', 'Times New Roman', serif;
+    color: var(--dnd-text);
+    transition: border-color 0.3s ease;
+}
+
+.info-group input:focus {
+    outline: none;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 140px 2.2fr 320px;
+    gap: 12px;
+    align-items: start;
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ability-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.ability-score {
+    background-image: url('assets/img/ability-frame.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    border-radius: 0;
+    padding: 4px;
+    text-align: center;
+    position: relative;
+    box-shadow: none;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.ability-score label {
+    font-weight: bold;
+    font-size: 7px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    display: block;
+    color: var(--dnd-text);
+    letter-spacing: 0.5px;
+    position: relative;
+    top: -8px;
+}
+
+.ability-score input {
+    width: 35px;
+    height: 35px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--dnd-text);
+    margin: 0 auto 2px auto;
+    padding: 0;
+    display: block;
+    line-height: 31px;
+    position: relative;
+    left: 0.5em;
+}
+
+.ability-score input:focus {
+    outline: none;
+}
+
+.modifier {
+    font-size: 8px;
+    font-weight: bold;
+    color: var(--dnd-text);
+    background: none;
+    border: none;
+    padding: 1px 3px;
+    margin-top: 2px;
+    position: relative;
+    top: -0.575em;
+}
+
+.center-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skills-section {
+    border: 3px solid var(--dnd-border);
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.skills-section h3 {
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 2px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    font-size: 7px;
+    padding: 1px 0;
+    border-bottom: 1px dotted var(--dnd-border);
+    color: var(--dnd-text);
+    white-space: nowrap;
+    overflow: hidden;
+    height: 14px;
+}
+
+.skill-item:last-child {
+    border-bottom: none;
+}
+
+.skill-item input[type="checkbox"] {
+    margin-right: 1px;
+    transform: scale(0.8);
+    accent-color: var(--dnd-red);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.skill-item input[type="checkbox"]:checked {
+    opacity: 1;
+}
+
+.skill-item input[type="number"] {
+    width: 20px;
+    padding: 0px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 7px;
+    flex-shrink: 0;
+    height: 12px;
+}
+
+.skill-item label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 7px;
+}
+
+.armor-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.armor-item {
+    border: 2px solid var(--dnd-border);
+    padding: 6px;
+    text-align: center;
+
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.armor-item label {
+    display: block;
+    font-weight: bold;
+    font-size: 8px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: var(--dnd-text);
+    letter-spacing: 0.5px;
+}
+
+.armor-item input {
+    width: 50px;
+    padding: 3px;
+    text-align: center;
+    background: none;
+    border: none;
+    font-size: 11px;
+    color: var(--dnd-text);
+}
+
+.armor-item input:focus {
+    outline: none;
+}
+
+.hit-points {
+    border: 3px solid var(--dnd-border);
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.hit-points-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 0px;
+}
+
+.hit-points>.hp-section {
+    margin-top: 0px !important;
+}
+
+.hp-section {
+    text-align: center;
+}
+
+.hp-section label {
+    display: block;
+    font-weight: bold;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: var(--dnd-text);
+    letter-spacing: 0.5px;
+}
+
+.hp-section input {
+    width: 100%;
+    padding: 8px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    color: var(--dnd-text);
+    font-weight: bold;
+}
+
+.hp-section input:focus {
+    outline: none;
+}
+
+.attacks-section {
+    border: 3px solid var(--dnd-border);
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.attacks-section h3 {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 3px;
+}
+
+.attack-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 8px;
+    text-align: center;
+    color: var(--dnd-text);
+}
+
+.attack-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 2px;
+}
+
+.attack-row input {
+    padding: 2px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 9px;
+    color: var(--dnd-text);
+}
+
+.attack-row input:focus {
+    outline: none;
+}
+
+.right-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.text-section {
+    border: 3px solid var(--dnd-border);
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.text-section h3 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 4px;
+}
+
+.text-section textarea {
+    width: 100%;
+    height: 70px;
+    padding: 8px;
+    background: none;
+    border: none;
+    resize: vertical;
+    font-family: 'Mookmania', 'Times New Roman', serif;
+    font-size: 11px;
+    color: var(--dnd-text);
+}
+
+.text-section textarea:focus {
+    outline: none;
+}
+
+.money-section {
+    border: 3px solid var(--dnd-border);
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.money-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.money-item {
+    text-align: center;
+}
+
+.money-item label {
+    display: block;
+    font-size: 9px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--dnd-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.money-item input {
+    width: 100%;
+    padding: 4px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 11px;
+    color: var(--dnd-text);
+}
+
+.money-item input:focus {
+    outline: none;
+}
+
+.large-text-section {
+    border: 3px solid var(--dnd-border);
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.large-text-section h3 {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 3px;
+}
+
+.large-text-section textarea {
+    width: 100%;
+    height: 50px;
+    padding: 6px;
+    background: none;
+    border: none;
+    resize: vertical;
+    font-family: 'Mookmania', 'Times New Roman', serif;
+    font-size: 10px;
+    color: var(--dnd-text);
+}
+
+.large-text-section textarea:focus {
+    outline: none;
+}
+
+.death-saves-section {
+    border: 3px solid var(--dnd-border);
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+}
+
+.death-saves-section h3 {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 3px;
+}
+
+.death-saves-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.death-saves-group {
+    text-align: center;
+}
+
+.death-saves-group label {
+    display: block;
+    font-size: 8px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--dnd-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.death-save-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.death-save-boxes input[type="checkbox"] {
+    transform: scale(1.2);
+    accent-color: var(--dnd-red);
+}
+
+.combat-stats-section {
+    border: 3px solid var(--dnd-border);
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.combat-stats-section h3 {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 3px;
+}
+
+.combat-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.combat-stat-item {
+    text-align: center;
+}
+
+.combat-stat-item label {
+    display: block;
+    font-size: 8px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--dnd-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.combat-stat-item input {
+    width: 100%;
+    padding: 3px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 10px;
+    color: var(--dnd-text);
+}
+
+.combat-stat-item input:focus {
+    outline: none;
+}
+
+.json-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.json-controls button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--dnd-red) 0%, #A52A2A 100%);
+    color: white;
+    border: 2px solid var(--dnd-border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.json-controls button:hover {
+    background: linear-gradient(135deg, #A52A2A 0%, var(--dnd-red) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.json-controls button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.json-controls input[type="file"] {
+    padding: 8px;
+    background: none;
+    border: none;
+    color: var(--dnd-text);
+}
+
+.proficiency-bonus {
+    text-align: center;
+    background-image: url('assets/img/mastery-bonus.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    padding: 6px;
+    margin-bottom: 6px;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.proficiency-bonus label {
+    display: block;
+    font-weight: bold;
+    font-size: 7px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    color: var(--dnd-text);
+    letter-spacing: 0.5px;
+    position: relative;
+    top: -16px;
+}
+
+.proficiency-bonus input {
+    width: 45px;
+    height: 45px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--dnd-text);
+    position: relative;
+    left: 0.25em;
+}
+
+.proficiency-bonus input:focus {
+    outline: none;
+}
+
+.saving-throws {
+    border: 3px solid var(--dnd-border);
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    margin-bottom: 6px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.saving-throws h3 {
+    text-align: center;
+    margin-bottom: 4px;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--dnd-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dnd-border);
+    padding-bottom: 2px;
+}
+
+.saving-throw-item {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    margin-bottom: 1px;
+    font-size: 7px;
+    padding: 1px 0;
+    border-bottom: 1px dotted var(--dnd-border);
+    color: var(--dnd-text);
+    white-space: nowrap;
+    height: 14px;
+}
+
+.saving-throw-item:last-child {
+    border-bottom: none;
+}
+
+.saving-throw-item input[type="checkbox"] {
+    margin-right: 1px;
+    transform: scale(0.8);
+    accent-color: var(--dnd-red);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.saving-throw-item input[type="checkbox"]:checked {
+    opacity: 1;
+}
+
+.saving-throw-item input[type="number"] {
+    width: 20px;
+    padding: 0px;
+    background: none;
+    border: none;
+    text-align: center;
+    font-size: 7px;
+    height: 12px;
+}
+
+.saving-throw-item input[type="number"]:focus {
+    outline: none;
+}
+
+.json-import-section {
+    background: linear-gradient(135deg, var(--dnd-bg) 0%, #FFFFFF 100%);
+    border: 3px solid var(--dnd-border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.json-import-section h3 {
+    color: var(--dnd-red);
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.json-import-section textarea {
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    border: 2px solid var(--dnd-border);
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    resize: vertical;
+    margin-bottom: 15px;
+    background: var(--dnd-paper);
+    color: var(--dnd-text);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.json-import-section textarea:focus {
+    outline: none;
+    border-color: var(--dnd-red);
+}
+
+.json-import-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.json-import-controls button {
+    padding: 12px 20px;
+    border: 2px solid var(--dnd-border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.json-import-controls button:first-child {
+    background: linear-gradient(135deg, var(--dnd-red) 0%, #A52A2A 100%);
+    color: white;
+}
+
+.json-import-controls button:first-child:hover {
+    background: linear-gradient(135deg, #A52A2A 0%, var(--dnd-red) 100%);
+    transform: translateY(-2px);
+}
+
+.json-import-controls button:last-child {
+    background: linear-gradient(135deg, #ccc 0%, #999 100%);
+    color: #333;
+}
+
+.json-import-controls button:last-child:hover {
+    background: linear-gradient(135deg, #999 0%, #666 100%);
+    transform: translateY(-2px);
+}
+
+/* Override button styling */
+.override-btn {
+    width: 16px;
+    height: 16px;
+    background: none;
+    border: 1px solid var(--dnd-border);
+    border-radius: 3px;
+    color: var(--dnd-text);
+    font-size: 8px;
+    cursor: pointer;
+    padding: 0;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.override-btn:hover {
+    background: var(--dnd-bg);
+    border-color: var(--dnd-red);
+    color: var(--dnd-red);
+}
+
+.override-btn.active {
+    background: var(--dnd-red);
+    color: white;
+    border-color: var(--dnd-red);
+}
+
+/* Hide override buttons in print */
+@media print {
+    .override-btn {
+        display: none !important;
+    }
+}

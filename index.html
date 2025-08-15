@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Character Sheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="json-controls">
+            <button onclick="exportJSON()">Експорт JSON</button>
+            <input type="file" id="jsonFile" accept=".json" onchange="importJSON(event)">
+            <button onclick="document.getElementById('jsonFile').click()">Імпорт JSON</button>
+            <button onclick="toggleJSONImport()">Вставити JSON</button>
+            <button onclick="exportCurrentCharacterJSON()">Копіювати поточний JSON</button>
+            <button onclick="generateRandomCharacterPrompt()">Згенерувати випадкового персонажа</button>
+            <button onclick="generateJSONFormatPrompt()">Отримати JSON формат</button>
+            <button onclick="clearAll()">Очистити все</button>
+        </div>
+
+        <div id="jsonImportSection" class="json-import-section" style="display: none;">
+            <h3>Вставте JSON дані персонажа:</h3>
+            <textarea id="jsonImportTextarea"
+                placeholder="Вставте тут JSON дані персонажа, отримані від ШІ або з іншого джерела..."></textarea>
+            <div class="json-import-controls">
+                <button onclick="importFromTextarea()">Завантажити персонажа</button>
+                <button onclick="cancelJSONImport()">Скасувати</button>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>DUNGEONS & DRAGONS</h1>
+            <div class="character-info">
+                <div class="info-group">
+                    <label>Ім'я персонажа</label>
+                    <input type="text" id="characterName">
+                </div>
+                <div class="info-group">
+                    <label>Клас і рівень</label>
+                    <input type="text" id="classLevel">
+                </div>
+                <div class="info-group">
+                    <label>Передісторія</label>
+                    <input type="text" id="background">
+                </div>
+                <div class="info-group">
+                    <label>Ім'я гравця</label>
+                    <input type="text" id="playerName">
+                </div>
+                <div class="info-group">
+                    <label>Раса</label>
+                    <input type="text" id="race">
+                </div>
+                <div class="info-group">
+                    <label>Світогляд</label>
+                    <input type="text" id="alignment">
+                </div>
+                <div class="info-group">
+                    <label>Досвід</label>
+                    <input type="number" id="experience">
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-section">
+                <div class="ability-scores">
+                    <div class="ability-score">
+                        <label>Сила</label>
+                        <input type="number" id="strength" min="1" max="20" oninput="updateModifier('strength')">
+                        <div class="modifier" id="strengthMod">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>Спритність</label>
+                        <input type="number" id="dexterity" min="1" max="20" oninput="updateModifier('dexterity')">
+                        <div class="modifier" id="dexterityMod">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>Витривалість</label>
+                        <input type="number" id="constitution" min="1" max="20"
+                            oninput="updateModifier('constitution')">
+                        <div class="modifier" id="constitutionMod">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>Інтелект</label>
+                        <input type="number" id="intelligence" min="1" max="20"
+                            oninput="updateModifier('intelligence')">
+                        <div class="modifier" id="intelligenceMod">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>Мудрість</label>
+                        <input type="number" id="wisdom" min="1" max="20" oninput="updateModifier('wisdom')">
+                        <div class="modifier" id="wisdomMod">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>Харизма</label>
+                        <input type="number" id="charisma" min="1" max="20" oninput="updateModifier('charisma')">
+                        <div class="modifier" id="charismaMod">+0</div>
+                    </div>
+                </div>
+
+                <div class="proficiency-bonus">
+                    <label>Бонус майстерності</label>
+                    <input type="number" id="proficiencyBonus" min="0" max="6" oninput="onProficiencyBonusChange()">
+                </div>
+
+                <div class="saving-throws">
+                    <h3>Рятівні кидки</h3>
+                    <div class="saving-throw-item">
+                        <input type="checkbox" id="strSave" onchange="onSavingThrowProficiencyChange('strength')">
+                        <input type="number" id="strSaveValue" min="-10" max="20" readonly>
+                        <button type="button" class="override-btn" onclick="toggleSavingThrowOverride('str')"
+                            title="Увімкнути ручний ввід">⚙</button>
+                        <label>Сила</label>
+                    </div>
+                    <div class="saving-throw-item">
+                        <input type="checkbox" id="dexSave" onchange="onSavingThrowProficiencyChange('dexterity')">
+                        <input type="number" id="dexSaveValue" min="-10" max="20" readonly>
+                        <button type="button" class="override-btn" onclick="toggleSavingThrowOverride('dex')"
+                            title="Увімкнути ручний ввід">⚙</button>
+                        <label>Спритність</label>
+                    </div>
+                    <div class="saving-throw-item">
+                        <input type="checkbox" id="conSave" onchange="onSavingThrowProficiencyChange('constitution')">
+                        <input type="number" id="conSaveValue" min="-10" max="20" readonly>
+                        <button type="button" class="override-btn" onclick="toggleSavingThrowOverride('con')"
+                            title="Увімкнути ручний ввід">⚙</button>
+                        <label>Витривалість</label>
+                    </div>
+                    <div class="saving-throw-item">
+                        <input type="checkbox" id="intSave" onchange="onSavingThrowProficiencyChange('intelligence')">
+                        <input type="number" id="intSaveValue" min="-10" max="20" readonly>
+                        <button type="button" class="override-btn" onclick="toggleSavingThrowOverride('int')"
+                            title="Увімкнути ручний ввід">⚙</button>
+                        <label>Інтелект</label>
+                    </div>
+                    <div class="saving-throw-item">
+                        <input type="checkbox" id="wisSave" onchange="onSavingThrowProficiencyChange('wisdom')">
+                        <input type="number" id="wisSaveValue" min="-10" max="20" readonly>
+                        <button type="button" class="override-btn" onclick="toggleSavingThrowOverride('wis')"
+                            title="Увімкнути ручний ввід">⚙</button>
+                        <label>Мудрість</label>
+                    </div>
+                    <div class="saving-throw-item">
+                        <input type="checkbox" id="chaSave" onchange="onSavingThrowProficiencyChange('charisma')">
+                        <input type="number" id="chaSaveValue" min="-10" max="20" readonly>
+                        <button type="button" class="override-btn" onclick="toggleSavingThrowOverride('cha')"
+                            title="Увімкнути ручний ввід">⚙</button>
+                        <label>Харизма</label>
+                    </div>
+                </div>
+
+                <div class="skills-section">
+                    <h3>Здібності</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <input type="checkbox" id="acrobatics" onchange="onSkillProficiencyChange('acrobatics')">
+                            <input type="number" id="acrobaticsValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('acrobatics')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Акробатика (Спр)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="animalHandling"
+                                onchange="onSkillProficiencyChange('animalHandling')">
+                            <input type="number" id="animalHandlingValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('animalHandling')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Догляд за тваринами (Муд)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="arcana" onchange="onSkillProficiencyChange('arcana')">
+                            <input type="number" id="arcanaValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('arcana')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Аналіз (Інт)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="athletics" onchange="onSkillProficiencyChange('athletics')">
+                            <input type="number" id="athleticsValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('athletics')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Атлетика (Сил)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="deception" onchange="onSkillProficiencyChange('deception')">
+                            <input type="number" id="deceptionValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('deception')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Обман (Хар)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="history" onchange="onSkillProficiencyChange('history')">
+                            <input type="number" id="historyValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('history')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Історія (Інт)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="insight" onchange="onSkillProficiencyChange('insight')">
+                            <input type="number" id="insightValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('insight')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Інтуїція (Муд)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="intimidation"
+                                onchange="onSkillProficiencyChange('intimidation')">
+                            <input type="number" id="intimidationValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('intimidation')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Залякування (Хар)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="investigation"
+                                onchange="onSkillProficiencyChange('investigation')">
+                            <input type="number" id="investigationValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('investigation')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Розслідування (Інт)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="medicine" onchange="onSkillProficiencyChange('medicine')">
+                            <input type="number" id="medicineValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('medicine')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Медицина (Муд)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="nature" onchange="onSkillProficiencyChange('nature')">
+                            <input type="number" id="natureValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('nature')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Природа (Інт)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="perception" onchange="onSkillProficiencyChange('perception')">
+                            <input type="number" id="perceptionValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('perception')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Сприйняття (Муд)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="performance" onchange="onSkillProficiencyChange('performance')">
+                            <input type="number" id="performanceValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('performance')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Виконання (Хар)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="persuasion" onchange="onSkillProficiencyChange('persuasion')">
+                            <input type="number" id="persuasionValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('persuasion')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Переконання (Хар)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="religion" onchange="onSkillProficiencyChange('religion')">
+                            <input type="number" id="religionValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('religion')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Релігія (Інт)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="sleightOfHand"
+                                onchange="onSkillProficiencyChange('sleightOfHand')">
+                            <input type="number" id="sleightOfHandValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('sleightOfHand')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Спритність рук (Спр)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="stealth" onchange="onSkillProficiencyChange('stealth')">
+                            <input type="number" id="stealthValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('stealth')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Прихованість (Спр)</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="survival" onchange="onSkillProficiencyChange('survival')">
+                            <input type="number" id="survivalValue" min="-10" max="20" readonly>
+                            <button type="button" class="override-btn" onclick="toggleSkillOverride('survival')"
+                                title="Увімкнути ручний ввід">⚙</button>
+                            <label>Виживання (Муд)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-section">
+                <div class="armor-section">
+                    <div class="armor-item">
+                        <label>Клас обладунків</label>
+                        <input type="number" id="armorClass" min="1" max="30">
+                    </div>
+                    <div class="armor-item">
+                        <label>Ініціатива</label>
+                        <input type="number" id="initiative" min="-10" max="20">
+                    </div>
+                    <div class="armor-item">
+                        <label>Швидкість</label>
+                        <input type="number" id="speed" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="hit-points">
+                    <div class="hit-points-grid">
+                        <div class="hp-section">
+                            <label>Максимум ХП</label>
+                            <input type="number" id="maxHitPoints" min="1" max="999">
+                        </div>
+                        <div class="hp-section">
+                            <label>Поточні ХП</label>
+                            <input type="number" id="currentHitPoints" min="0" max="999">
+                        </div>
+                        <div class="hp-section">
+                            <label>Тимчасові ХП</label>
+                            <input type="number" id="tempHitPoints" min="0" max="999">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attacks-section">
+                    <h3>Атаки і заклинання</h3>
+                    <div class="attack-header">
+                        <div>Назва</div>
+                        <div>Бонус атаки</div>
+                        <div>Ушкодження/Тип</div>
+                    </div>
+                    <div class="attack-row">
+                        <input type="text" id="attack1Name" placeholder="Назва зброї">
+                        <input type="text" id="attack1Bonus" placeholder="+0">
+                        <input type="text" id="attack1Damage" placeholder="1d6">
+                    </div>
+                    <div class="attack-row">
+                        <input type="text" id="attack2Name" placeholder="Назва зброї">
+                        <input type="text" id="attack2Bonus" placeholder="+0">
+                        <input type="text" id="attack2Damage" placeholder="1d6">
+                    </div>
+                    <div class="attack-row">
+                        <input type="text" id="attack3Name" placeholder="Назва зброї">
+                        <input type="text" id="attack3Bonus" placeholder="+0">
+                        <input type="text" id="attack3Damage" placeholder="1d6">
+                    </div>
+                </div>
+
+                <div class="large-text-section">
+                    <h3>Інші опановані навички і мови</h3>
+                    <textarea id="otherSkills" placeholder="Введіть додаткові навички та мови..."></textarea>
+                </div>
+
+                <div class="death-saves-section">
+                    <h3>Рятівні кидки від смерті</h3>
+                    <div class="death-saves-grid">
+                        <div class="death-saves-group">
+                            <label>Успіхи</label>
+                            <div class="death-save-boxes">
+                                <input type="checkbox" id="deathSaveSuccess1">
+                                <input type="checkbox" id="deathSaveSuccess2">
+                                <input type="checkbox" id="deathSaveSuccess3">
+                            </div>
+                        </div>
+                        <div class="death-saves-group">
+                            <label>Невдачі</label>
+                            <div class="death-save-boxes">
+                                <input type="checkbox" id="deathSaveFailure1">
+                                <input type="checkbox" id="deathSaveFailure2">
+                                <input type="checkbox" id="deathSaveFailure3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="combat-stats-section">
+                    <h3>Бойові характеристики</h3>
+                    <div class="combat-stats-grid">
+                        <div class="combat-stat-item">
+                            <label>Кубики життя</label>
+                            <input type="text" id="hitDice" placeholder="1d8">
+                        </div>
+                        <div class="combat-stat-item">
+                            <label>Пасивна мудрість</label>
+                            <input type="number" id="passiveWisdom" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-section">
+                <div class="text-section">
+                    <h3>Риси характеру</h3>
+                    <textarea id="personalityTraits" placeholder="Опишіть особистість персонажа..."></textarea>
+                </div>
+
+                <div class="text-section">
+                    <h3>Ідеали</h3>
+                    <textarea id="ideals" placeholder="Що мотивує вашого персонажа..."></textarea>
+                </div>
+
+                <div class="text-section">
+                    <h3>Зв'язки</h3>
+                    <textarea id="bonds" placeholder="Важливі зв'язки персонажа..."></textarea>
+                </div>
+
+                <div class="text-section">
+                    <h3>Недоліки</h3>
+                    <textarea id="flaws" placeholder="Слабкості персонажа..."></textarea>
+                </div>
+
+                <div class="money-section">
+                    <h3 style="text-align: center; margin-bottom: 10px;">Гроші</h3>
+                    <div class="money-grid">
+                        <div class="money-item">
+                            <label>Мідні</label>
+                            <input type="number" id="copperCoins" min="0">
+                        </div>
+                        <div class="money-item">
+                            <label>Срібні</label>
+                            <input type="number" id="silverCoins" min="0">
+                        </div>
+                        <div class="money-item">
+                            <label>Електрум</label>
+                            <input type="number" id="electrumCoins" min="0">
+                        </div>
+                        <div class="money-item">
+                            <label>Золоті</label>
+                            <input type="number" id="goldCoins" min="0">
+                        </div>
+                        <div class="money-item">
+                            <label>Платинові</label>
+                            <input type="number" id="platinumCoins" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="large-text-section">
+                    <h3>Інвентар</h3>
+                    <textarea id="inventory" placeholder="Список речей та навички..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

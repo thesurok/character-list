@@ -1,0 +1,15 @@
+# Node/npm
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+
+# Build
+dist/
+
+# GitHub Pages
+/.cache
